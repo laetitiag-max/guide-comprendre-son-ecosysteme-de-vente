@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Interactif - L'Atelier Business by LG</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --cream: #F9F6F0;
+            --terracotta: #D85A1B;
+            --terracotta-dark: #9E3F10;
+            --terracotta-light: #F3C2A9;
+            --near-black: #0B0A09;
+            --near-black-soft: #25211E;
+            --muted: #6E6257;
+            --border: #1B1714;
+            --shadow: 4px 4px 0px #1B1714;
+            --shadow-hover: 7px 7px 0px #1B1714;
+            --shadow-sm: 2px 2px 0px #1B1714;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--near-black);
+            font-family: 'Instrument Sans', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .font-fraunces {
+            font-family: 'Fraunces', serif;
+        }
+
+        .font-dm-mono {
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Elements au design Néo-Brutaliste chic */
+        .brutal-card {
+            background: #FFFFFF;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brutal-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .brutal-btn-primary {
+            display: inline-block;
+            background: var(--terracotta);
+            color: #FFFFFF;
+            border: 2px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .brutal-btn-primary:hover {
+            background: var(--terracotta-dark);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border);
+        }
+
+        .brutal-btn-secondary {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--near-black);
+            border: 2px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .brutal-btn-secondary:hover {
+            background: var(--terracotta-light);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border);
+        }
+
+        .badge-mono {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            background: rgba(216, 90, 27, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            border: 1px solid rgba(216, 90, 27, 0.2);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+            border-left: 2px solid var(--border);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--terracotta);
+            border: 2px solid var(--border);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="border-b-2 border-[#1B1714] sticky top-0 bg-[#F9F6F0]/95 backdrop-blur-md z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-dm-mono text-xs uppercase tracking-widest bg-[#0B0A09] text-[#F3C2A9] px-3 py-1 rounded font-bold">L'Atelier Business</span>
+                <span class="font-fraunces font-bold text-xl tracking-tight text-[#0B0A09]">by <span class="italic text-[#D85A1B]">LG</span></span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs uppercase font-dm-mono tracking-wider font-bold">
+                <a href="#guide" class="hover:text-[#D85A1B] transition-colors">Le Manuel</a>
+                <a href="#dico-section" class="hover:text-[#D85A1B] transition-colors">Dico & Quiz</a>
+                <a href="#roadmap-prep" class="hover:text-[#D85A1B] transition-colors">Feuille de Route</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="relative border-b-2 border-[#1B1714] bg-[#1B1714] text-[#F9F6F0] py-20 md:py-28 px-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#D85A1B_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-5xl mx-auto relative z-10 text-center md:text-left">
+            <span class="badge-mono text-[#F3C2A9] bg-transparent border-[#F3C2A9] mb-4 inline-block">Guide d'Accompagnement Stratégique</span>
+            <h1 class="font-fraunces text-4xl md:text-6xl font-normal mb-6 leading-none max-w-4xl tracking-tight">
+                Comprendre, Structurer et Maîtriser ton <span class="italic text-[#D85A1B] font-bold">Système de Vente</span>
+            </h1>
+            <p class="text-[#D5C9BC] text-lg md:text-xl max-w-3xl font-light mb-8 leading-relaxed">
+                Ce guide exhaustif est conçu comme une boussole pour tes offres, tes pages de vente, ton copywriting et ton parcours client d'acquisition assisté par l'IA. Pense ton business comme un système d'engrenages parfaits.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                <a href="#guide" class="brutal-btn-primary">Explorer le Manuel</a>
+                <a href="#roadmap-prep" class="brutal-btn-secondary">Ma Feuille de Route</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Toast Alert System -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-12 space-y-16">
+        
+        <!-- ================= SECTION MANUEL THÉORIQUE ================= -->
+        <div id="guide" class="space-y-16">
+            
+            <!-- Pedagogical Header Card -->
+            <div class="bg-[#F3C2A9] p-6 border-2 border-[#1B1714] rounded shadow-[4px_4px_0px_#1B1714] flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-[#0B0A09] text-white p-3 rounded">
+                        <i data-lucide="book-open" class="w-6 h-6 text-[#D85A1B]"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-fraunces text-2xl font-bold text-[#0B0A09]">Le Manuel Système de LG</h2>
+                        <p class="text-xs text-[#25211E] mt-0.5">La boussole logique pour articuler ton activité de conseil et d'accompagnement.</p>
+                    </div>
+                </div>
+                <div class="font-dm-mono text-xs text-[#0B0A09] border border-[#1B1714] bg-[#F9F6F0] px-3 py-1.5 rounded font-bold shadow-[2px_2px_0px_#1B1714]">
+                    Workbook Officiel AB by LG
+                </div>
+            </div>
+
+            <!-- 1. Les Fondations -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">01/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Les Fondations : Les 4 piliers de ton activité</h2>
+                </div>
+                <p class="text-[#6E6257] leading-relaxed max-w-4xl text-sm">
+                    Avant même de parler de site web ou de réseaux sociaux, il faut que tes fondations soient solides. Tout part de ces 4 piliers indispensables pour éviter de construire sur du sable :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                    <!-- Card 1 -->
+                    <div class="brutal-card p-6 bg-white">
+                        <span class="font-dm-mono text-xs text-[#D85A1B] block mb-2 font-bold">PILIER A</span>
+                        <h3 class="font-fraunces text-xl font-bold mb-2">La Cible & Le Problème</h3>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            Qui est la personne que tu veux aider ? Son contexte exact (indépendant, entrepreneur, dirigeant) et son blocage principal qui lui coûte du temps, de l'argent ou de la charge mentale.
+                        </p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="brutal-card p-6 bg-white">
+                        <span class="font-dm-mono text-xs text-[#D85A1B] block mb-2 font-bold">PILIER B</span>
+                        <h3 class="font-fraunces text-xl font-bold mb-2">L'Offre & La Promesse</h3>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            Qu'est-ce que tu vends exactement ? Le format de délivrance (atelier, accompagnement long, sprint de 2h) et le changement concret que tu t'engages à provoquer.
+                        </p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="brutal-card p-6 bg-white">
+                        <span class="font-dm-mono text-xs text-[#D85A1B] block mb-2 font-bold">PILIER C</span>
+                        <h3 class="font-fraunces text-xl font-bold mb-2">La Différenciation</h3>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            Pourquoi toi plutôt qu'un autre ? Qu'apportes-tu de spécifique (méthode terrain éprouvée, historique de réussite, ton franc et sincère) qui te rend mémorable ?
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 2. Les bases du système -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">02/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Les bases du système : De quoi parle-t-on ?</h2>
+                </div>
+                <p class="text-[#6E6257] max-w-4xl leading-relaxed text-sm">
+                    Il est extrêmement facile de s'emmêler les pinceaux avec le vocabulaire du marketing digital. Voici comment séparer proprement tes outils :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="p-6 bg-white border-2 border-[#1B1714] rounded shadow-[2px_2px_0px_#1B1714]">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="p-1.5 bg-[#F3C2A9] border border-[#1B1714] font-dm-mono text-xs font-bold rounded">SITE VITRINE</span>
+                            <h4 class="font-fraunces font-bold text-lg">La Page Vitrine</h4>
+                        </div>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            C'est le pas-de-porte de ton commerce. Elle a plusieurs objectifs (présenter ton univers, tes articles, qui tu es). Le visiteur s'y promène librement grâce à un menu de navigation. C'est parfait pour inspirer confiance, mais <strong class="text-[#0B0A09]">très inefficace pour vendre de manière directe</strong>.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white border-2 border-[#1B1714] rounded shadow-[2px_2px_0px_#1B1714]">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="p-1.5 bg-[#D85A1B]/10 text-[#D85A1B] border border-[#D85A1B]/20 font-dm-mono text-xs font-bold rounded">L'OFFRE COMMERCIALE</span>
+                            <h4 class="font-fraunces font-bold text-lg">L'Offre</h4>
+                        </div>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            C'est l'essence même de ce que tu livres. Ton offre n'est pas une page internet : c'est un <strong class="text-[#0B0A09]">concept de valeur</strong> intégrant ton prix, tes livrables concrets, ta promesse et le résultat attendu.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white border-2 border-[#1B1714] rounded shadow-[2px_2px_0px_#1B1714]">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="p-1.5 bg-[#0B0A09] text-white font-dm-mono text-xs font-bold rounded">LANDING PAGE</span>
+                            <h4 class="font-fraunces font-bold text-lg">La Landing Page / LP</h4>
+                        </div>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            Une page web autonome construite pour <strong class="text-[#D85A1B]">un seul et unique objectif</strong>. Pas de menu de navigation, aucun lien parasite de sortie. Le prospect n'a que deux choix : effectuer l'action demandée (s'inscrire, acheter) ou s'en aller.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white border-2 border-[#1B1714] rounded shadow-[2px_2px_0px_#1B1714]">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="p-1.5 bg-[#F3C2A9] border border-[#1B1714] font-dm-mono text-xs font-bold rounded">ENTONNOIR</span>
+                            <h4 class="font-fraunces font-bold text-lg">Le Tunnel de Vente</h4>
+                        </div>
+                        <p class="text-xs text-[#6E6257] leading-relaxed">
+                            Le parcours global de ton client. C'est le cheminement logique, étape par étape, depuis le premier post LinkedIn qu'il lit (Attention) jusqu'à la signature de ton devis (Conversion).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 3. Le Tunnel de Vente et les 3 niveaux de LP -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">03/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Le Tunnel de Vente et ses 3 niveaux de Landing Pages</h2>
+                </div>
+                <p class="text-[#6E6257] leading-relaxed max-w-4xl text-sm">
+                    Tu ne peux pas demander la carte bancaire à quelqu'un qui est juste au stade de l'Attention. Pour convertir, tu dois segmenter tes pages selon son niveau de maturité dans ton entonnoir :
+                </p>
+
+                <!-- Schema of Funnel -->
+                <div class="border-2 border-[#1B1714] bg-white p-6 rounded shadow-[4px_4px_0px_#1B1714] space-y-4">
+                    <h4 class="font-dm-mono text-xs font-bold uppercase text-[#D85A1B] text-center">Schéma de l'Entonnoir de Conversion</h4>
+                    <div class="flex flex-col items-center space-y-2">
+                        <!-- TOFU -->
+                        <div class="w-full max-w-lg bg-[#F3C2A9] border-2 border-[#1B1714] p-4 rounded text-center shadow-[2px_2px_0px_#1B1714]">
+                            <span class="font-dm-mono text-xs font-bold uppercase text-[#D85A1B]">TOFU - Acquisition (Haut de l'entonnoir)</span>
+                            <p class="text-xs text-[#0B0A09] font-bold mt-1">Attirer l'attention (Posts, Réseaux sociaux, Articles de blog)</p>
+                        </div>
+                        <div class="text-[#D85A1B] text-xl font-bold">↓</div>
+                        <!-- MOFU -->
+                        <div class="w-11/12 max-w-md bg-[#FFFFFF] border-2 border-[#1B1714] p-4 rounded text-center shadow-[2px_2px_0px_#1B1714]">
+                            <span class="font-dm-mono text-xs font-bold uppercase text-[#D85A1B]">MOFU - Éducation / Nurturing (Milieu de l'entonnoir)</span>
+                            <p class="text-xs text-[#0B0A09] font-bold mt-1">Capter & Rassurer (Lead Magnet, Checklist, Atelier d'essai, Webinaire)</p>
+                        </div>
+                        <div class="text-[#D85A1B] text-xl font-bold">↓</div>
+                        <!-- BOFU -->
+                        <div class="w-3/4 max-w-sm bg-[#D85A1B] text-white border-2 border-[#1B1714] p-4 rounded text-center shadow-[2px_2px_0px_#1B1714]">
+                            <span class="font-dm-mono text-xs font-bold uppercase text-[#F9F6F0]">BOFU - Conversion (Bas de l'entonnoir)</span>
+                            <p class="text-xs font-bold mt-1">Convertir (Session diagnostic, Appel découverte, Page de vente)</p>
+                        </div>
+                    </div>
+                    <!-- Conversion Metrics Explanation -->
+                    <div class="pt-4 border-t border-[#1B1714]/10 text-xs text-[#6E6257] space-y-2">
+                        <h5 class="font-bold text-[#0B0A09] font-fraunces">Comment mesurer les conversions à chaque étape ?</h5>
+                        <p><strong>Taux d'Acquisition (TOFU ➔ MOFU) :</strong> Pourcentage de visiteurs sur ta Landing Page qui téléchargent ton Lead Magnet (Objectif standard : 20% à 40%).</p>
+                        <p><strong>Taux d'Engagement (MOFU ➔ BOFU) :</strong> Pourcentage de prospects qualifiés qui s'inscrivent à ton atelier ou réservent un appel (Objectif standard : 5% à 15%).</p>
+                        <p><strong>Taux de Vente (BOFU ➔ Client) :</strong> Pourcentage de sessions stratégiques ou d'appels découverte convertis en clients payants (Objectif standard : 20% à 50%).</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Funnel Step Selection -->
+                <div class="bg-white border-2 border-[#1B1714] p-8 rounded shadow-[4px_4px_0px_#1B1714] space-y-6">
+                    <h4 class="font-dm-mono text-xs font-bold uppercase text-[#D85A1B]">Maturité du prospect dans l'entonnoir :</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <button onclick="selectTunnelLevel(1)" id="btn-lvl-1" class="p-4 rounded border-2 border-[#1B1714] text-left bg-[#D85A1B] text-white transition-all transform scale-[1.02] shadow-[2px_2px_0px_#1B1714]">
+                            <span class="font-dm-mono text-[9px] uppercase font-bold block opacity-90">Phase 1 : TOFU (Haut)</span>
+                            <span class="font-fraunces font-bold text-base">Niveau 1 : Le Lead</span>
+                        </button>
+                        <button onclick="selectTunnelLevel(2)" id="btn-lvl-2" class="p-4 rounded border-2 border-[#1B1714] text-left bg-[#F9F6F0] hover:bg-[#F3C2A9] text-[#0B0A09] transition-all">
+                            <span class="font-dm-mono text-[9px] uppercase font-bold block opacity-70">Phase 2 : MOFU (Milieu)</span>
+                            <span class="font-fraunces font-bold text-base">Niveau 2 : Le Nurturing</span>
+                        </button>
+                        <button onclick="selectTunnelLevel(3)" id="btn-lvl-3" class="p-4 rounded border-2 border-[#1B1714] text-left bg-[#F9F6F0] hover:bg-[#F3C2A9] text-[#0B0A09] transition-all">
+                            <span class="font-dm-mono text-[9px] uppercase font-bold block opacity-70">Phase 3 : BOFU (Bas)</span>
+                            <span class="font-fraunces font-bold text-base">Niveau 3 : La Conversion</span>
+                        </button>
+                    </div>
+
+                    <!-- Funnel details display -->
+                    <div id="tunnel-details-card" class="bg-[#F9F6F0] p-6 border-2 border-[#1B1714] rounded space-y-4">
+                        <div class="flex justify-between items-start flex-wrap gap-2">
+                            <h3 id="tunnel-title" class="font-fraunces text-2xl font-bold text-[#1B1714]">Niveau 1 : Le Lead (L'Acquisition)</h3>
+                            <span id="tunnel-friction" class="font-dm-mono text-xs uppercase bg-[#D85A1B] text-white px-2 py-0.5 rounded border border-[#1B1714] font-bold">Friction ultra-faible</span>
+                        </div>
+                        <p id="tunnel-stade" class="text-xs font-dm-mono uppercase text-[#D85A1B] font-bold">Étape : Attention & Intérêt (Découverte de l'écosystème)</p>
+                        <p id="tunnel-desc" class="text-xs text-[#6E6257] leading-relaxed">
+                            Ton prospect vient d'identifier sa douleur ou de te lire sur LinkedIn. Il n'est pas encore prêt à dépenser d'argent ni de temps. Tu devez capturer ses coordonnées avec une Landing Page épurée et l'échange d'une ressource d'une valeur incontestable.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#1B1714]/10 text-xs">
+                            <div>
+                                <span class="font-bold text-[#0B0A09] block mb-1">Exemple concret :</span>
+                                <span id="tunnel-example" class="italic text-[#6E6257]">Un document PDF de 5 pages, une checklist concrète ou un template Notion.</span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-[#0B0A09] block mb-1">L'erreur classique :</span>
+                                <span id="tunnel-error" class="text-[#6E6257]">Lui demander son numéro de téléphone ou sa taille d'entreprise dès ce premier contact gratuit.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 4. Le schéma imparable pour créer ta Page -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">04/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Le schéma imparable pour créer ta Page (LP ou Vente)</h2>
+                </div>
+                <p class="text-[#6E6257] leading-relaxed max-w-4xl text-sm">
+                    Que tu rédiges une page courte pour capter un email ou une page longue pour vendre à 2000€, l'architecture psychologique reste la même. Voici les 5 blocs indispensables dans l'ordre exact :
+                </p>
+
+                <div class="space-y-4 pt-2">
+                    <div class="relative pl-12 border-l-2 border-[#1B1714] space-y-6 py-2">
+                        <!-- Step 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[61px] top-0 bg-[#0B0A09] text-[#F3C2A9] border-2 border-[#1B1714] rounded-full w-8 h-8 flex items-center justify-center font-dm-mono text-xs font-bold shadow-[2px_2px_0px_#1B1714]">1</span>
+                            <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">Le Persona (À qui tu parles)</h4>
+                            <p class="text-xs text-[#6E6257] mt-1 leading-relaxed">
+                                Tout part de là. Avant d'écrire une ligne, tu devez utiliser les mots exacts de ton client idéal, t'adapter à son niveau de maturité et lui montrer que tu le comprends.
+                            </p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[61px] top-0 bg-[#0B0A09] text-[#F3C2A9] border-2 border-[#1B1714] rounded-full w-8 h-8 flex items-center justify-center font-dm-mono text-xs font-bold shadow-[2px_2px_0px_#1B1714]">2</span>
+                            <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">Le Problème (PB)</h4>
+                            <p class="text-xs text-[#6E6257] mt-1 leading-relaxed">
+                                Tu devez appuyer là où ça fait mal. Quel est son blocage principal ? En quoi cela lui coûte du temps, de l'argent ou de la charge mentale ? Remue le couteau dans la plaie pour qu'il se dise : <strong class="text-[#0B0A09]">"C'est exactement ce que je vis"</strong>.
+                            </p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[61px] top-0 bg-[#0B0A09] text-[#F3C2A9] border-2 border-[#1B1714] rounded-full w-8 h-8 flex items-center justify-center font-dm-mono text-xs font-bold shadow-[2px_2px_0px_#1B1714]">3</span>
+                            <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">Sans Toi (La situation de comparaison)</h4>
+                            <p class="text-xs text-[#6E6257] mt-1 leading-relaxed">
+                                C'est le contraste. Que se passe-t-il s'il essaie de faire seul ou s'il ne fait rien ? Montre-lui la complexité, les erreurs qu'il va commettre ou les vieilles méthodes qui ne fonctionnent plus.
+                            </p>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="relative">
+                            <span class="absolute -left-[61px] top-0 bg-[#0B0A09] text-[#F3C2A9] border-2 border-[#1B1714] rounded-full w-8 h-8 flex items-center justify-center font-dm-mono text-xs font-bold shadow-[2px_2px_0px_#1B1714]">4</span>
+                            <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">Avec Toi (La Solution et la Transformation)</h4>
+                            <p class="text-xs text-[#6E6257] mt-1 leading-relaxed">
+                                Fais le pont. Présente ton offre non pas comme une liste de fonctionnalités, mais comme la solution évidente. Montre la transformation : à quoi ressemblera sa vie une fois le problème résolu grâce à toi ?
+                            </p>
+                        </div>
+                        <!-- Step 5 -->
+                        <div class="relative">
+                            <span class="absolute -left-[61px] top-0 bg-[#D85A1B] text-white border-2 border-[#1B1714] rounded-full w-8 h-8 flex items-center justify-center font-dm-mono text-xs font-bold shadow-[2px_2px_0px_#1B1714]">5</span>
+                            <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">Les Objections (Les freins)</h4>
+                            <p class="text-xs text-[#6E6257] mt-1 leading-relaxed">
+                                C'est l'étape cruciale avant le bouton d'achat. Dresse la liste de toutes ses excuses ("trop cher", "pas le temps", "est-ce que ça marche pour moi ?") et détruis-les une par une avec une section FAQ, des témoignages (preuves sociales) et des garanties.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 5. Le Dico du Digital -->
+            <section id="dico-section-anchor" class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">05/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Le Dico du Digital : Ne plus s'emmêler les pinceaux</h2>
+                </div>
+                <p class="text-[#6E6257] leading-relaxed max-w-4xl text-sm">
+                    Dans le digital, on utilise souvent des mots compliqués. Voici des analogies simples pour tout retenir :
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs mb-6">
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">L'Offre</strong>, c'est ton produit.
+                    </div>
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">Le Copywriting</strong>, c'est l'art de le présenter.
+                    </div>
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">Le Framework</strong>, c'est le squelette de ton message.
+                    </div>
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">Le Storytelling</strong>, c'est l'histoire pour créer du lien.
+                    </div>
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">La Ligne Éditoriale</strong>, c'est la colonne vertébrale de tes contenus.
+                    </div>
+                    <div class="p-4 bg-white border border-[#1B1714] rounded">
+                        <strong class="text-[#D85A1B]">Le Tunnel de Vente</strong>, c'est le chemin que parcourt ton prospect.
+                    </div>
+                </div>
+                <div class="p-5 bg-white border-2 border-[#1B1714] rounded space-y-2 text-xs">
+                    <h4 class="font-fraunces font-bold text-sm">Pose-toi toujours ces 3 questions dans cet ordre :</h4>
+                    <p class="text-[#6E6257]">1. <strong class="text-black">Qu'est-ce que je vends ?</strong> = L'offre.</p>
+                    <p class="text-[#6E6257]">2. <strong class="text-black">À qui et par quel chemin j'amène la personne ?</strong> = Stratégie d'acquisition + contenu.</p>
+                    <p class="text-[#6E6257]">3. <strong class="text-black">Comment je formule le message ?</strong> = Copywriting + framework + storytelling.</p>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 6. Création du Message -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">06/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Création du Message : Copywriting, Frameworks et Storytelling</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <div class="space-y-4 text-sm text-[#6E6257] leading-relaxed">
+                        <h4 class="font-fraunces font-bold text-lg text-[#0B0A09]">La différence clé : Copywriting vs Framework</h4>
+                        <p>
+                            Le <strong class="text-black">Copywriting</strong> répond à la question : "Comment j'écris ce message pour convertir ?". Le <strong class="text-black">Framework</strong> répond à : "Dans quel ordre je structure ce message ?". Un framework n'est donc pas une stratégie, c'est un outil de structure à l'intérieur de ton copywriting. Le framework est le squelette, le copywriting ce sont les mots que tu mets sur ce squelette.
+                        </p>
+                        <h4 class="font-fraunces font-bold text-lg text-[#0B0A09] pt-2">Le Storytelling</h4>
+                        <p>
+                            C'est l'art de raconter une histoire pour créer de la confiance et rendre ton message mémorable. Tu peux utiliser ton propre parcours, l'histoire d'un client (avant/après), ou un cas concret. <strong class="text-[#D85A1B]">Attention à l'erreur fréquente :</strong> donner trop de détails sans lien avec le problème du client.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border-2 border-[#1B1714] p-6 rounded shadow-[4px_4px_0px_#1B1714] space-y-4 text-xs">
+                        <h4 class="font-fraunces font-bold text-base text-[#D85A1B]">Les Frameworks incontournables :</h4>
+                        <div class="space-y-2">
+                            <h4 class="font-fraunces font-bold text-sm">PAS (Problème → Agitation → Solution)</h4>
+                            <p class="text-xxs text-[#6E6257]">Tu identifies la douleur, tu remues le couteau dans la plaie (agitation), et tu proposes ta solution.</p>
+                        </div>
+                        <div class="space-y-2 border-t border-[#1B1714]/10 pt-2">
+                            <h4 class="font-fraunces font-bold text-sm">BAB (Before → After → Bridge)</h4>
+                            <p class="text-xxs text-[#6E6257]">Tu décris la situation frustrante actuelle (Avant), la situation rêvée (Après), et comment ton offre fait le pont (Bridge) entre les deux.</p>
+                        </div>
+                        <div class="space-y-2 border-t border-[#1B1714]/10 pt-2">
+                            <h4 class="font-fraunces font-bold text-sm">AIDA (Attention → Intérêt → Désir → Action)</h4>
+                            <p class="text-xxs text-[#6E6257]">Tu captes l'attention, tu suscites l'intérêt, tu crées l'envie (désir) avec les bénéfices, et tu appelles à l'action.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 7. Attirer et Engager -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">07/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Attirer et Engager : Contenu et Acquisition</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-[#6E6257] leading-relaxed">
+                    <div class="space-y-4">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-lg">L'Acquisition</h4>
+                        <p>
+                            Ta stratégie d'acquisition définit comment tu vas attirer des leads qualifiés. Tu dois choisir un <strong class="text-black">canal principal</strong> (là où tu passes le plus de temps) et éventuellement un canal secondaire pour tester ou compléter. Pour capter des contacts, on utilise un <strong class="text-black">Lead Magnet</strong> (ebook, template, atelier gratuit) : il doit être utile, clair et lié à ton offre payante.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-lg">Ligne Éditoriale vs Stratégie de Contenu</h4>
+                        <p>
+                            La <strong class="text-black">Ligne Éditoriale</strong> définit ta cohérence à long terme : tes 3 à 5 thèmes récurrents, ton ton (professionnel, chaleureux, etc.) et tes angles (ex: éducatif, inspirant). Elle te rend reconnaissable.
+                        </p>
+                        <p>
+                            La <strong class="text-black">Stratégie de Contenu</strong> est le plan d'action de tes publications : quoi publier, pour qui, et pour quoi faire (Attirer, Rassurer, Convertir).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 8. La Conversion -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">08/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">La Conversion : Landing Page, Page de Vente et Tunnel</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#6E6257]">
+                    <div class="bg-white border-2 border-[#1B1714] p-5 rounded shadow-[2px_2px_0px_#1B1714] space-y-2">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-sm">Landing Page vs Page de Vente</h4>
+                        <p>Une Landing Page (LP) est une page dédiée à une action précise. Si l'engagement demandé est faible (ex: email), la page est courte avec une friction minimale. Si tu vends un service, on parle de Page de Vente. Elle est longue car elle doit lever toutes les objections.</p>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-5 rounded shadow-[2px_2px_0px_#1B1714] space-y-2">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-sm">L'Anatomie d'une Page de Vente</h4>
+                        <p>Ta page doit suivre un framework de persuasion :</p>
+                        <ul class="space-y-1 pl-2 text-xxs mt-2">
+                            <li>• <strong class="text-black">Problème</strong> : tu connais son blocage.</li>
+                            <li>• <strong class="text-black">Promesse</strong> : voici ce qu'il va obtenir.</li>
+                            <li>• <strong class="text-black">Bénéfices</strong> : ce qu'il va y gagner.</li>
+                            <li>• <strong class="text-black">Preuves</strong> : témoignages, cas clients.</li>
+                            <li>• <strong class="text-black">CTA</strong> : le bouton d'action clair.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-5 rounded shadow-[2px_2px_0px_#1B1714] space-y-2">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-sm">Le Tunnel de Vente (Funnel)</h4>
+                        <p>C'est le chemin de la découverte à l'achat. Exemple de tunnel simple :</p>
+                        <p class="font-dm-mono text-[10px] text-[#D85A1B] py-1 bg-[#F9F6F0] rounded text-center border border-[#1B1714]/10 my-2">Contenu ➔ Lead Magnet ➔ Séquence Email ➔ Page de Vente</p>
+                        <p class="text-[10px] italic">Résumé de la chaîne : Cible ➔ Problème ➔ Offre ➔ Promesse ➔ Acquisition ➔ Contenu ➔ Conversion ➔ Revenu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 9. Cas Pratiques -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">09/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Cas Pratiques : Exemples de Copywriting</h2>
+                </div>
+                <p class="text-[#6E6257] leading-relaxed max-w-4xl text-xs">
+                    Découvre l'application réelle de trois grands frameworks de rédaction de vente à travers des exemples concrets et universels :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                    <!-- Case 1: PAS (Generic Stress/Public Speaking) -->
+                    <div class="brutal-card p-6 bg-white space-y-3 flex flex-col justify-between">
+                        <div>
+                            <span class="badge-mono block mb-2">Exemple 1 : Le Framework PAS</span>
+                            <h4 class="font-fraunces font-bold text-sm text-[#0B0A09]">Prise de parole en public</h4>
+                            <div class="bg-[#F9F6F0] p-4 border border-[#1B1714] font-sans rounded space-y-2 leading-relaxed text-[#25211E]" id="example-copy-1">
+                                <p class="font-fraunces font-bold text-xs text-[#D85A1B]">Ta gorge se serre dès que tu prends la parole en réunion ?</p>
+                                <p><strong>(Problème)</strong> Tu as d'excellentes idées, mais ta timidité t'empêche de les exprimer. Tu passes pour quelqu'un d'effacé et tes collègues moins qualifiés prennent toute la lumière.</p>
+                                <p><strong>(Agitation)</strong> Si tu ne fais rien, tu vas stagner dans ton poste actuel pendant des années, frustré de voir les promotions te passer sous le nez.</p>
+                                <p><strong>(Solution)</strong> Notre méthode d'exercice oral quotidien de 5 minutes débloque ton assurance et te donne un impact immédiat.</p>
+                                <p class="font-bold">📌 Télécharger les 3 premiers exercices gratuits. (CTA)</p>
+                            </div>
+                        </div>
+                        <button onclick="copyElementText('example-copy-1')" class="brutal-btn-secondary py-2 text-xxs w-full text-center flex items-center justify-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier l'exemple PAS
+                        </button>
+                    </div>
+
+                    <!-- Case 2: BAB (Generic decluttering / home workspace) -->
+                    <div class="brutal-card p-6 bg-white space-y-3 flex flex-col justify-between">
+                        <div>
+                            <span class="badge-mono block mb-2">Exemple 2 : Le Framework BAB</span>
+                            <h4 class="font-fraunces font-bold text-sm text-[#0B0A09]">Organisation d'espace de travail</h4>
+                            <div class="bg-[#F9F6F0] p-4 border border-[#1B1714] font-sans rounded space-y-2 leading-relaxed text-[#25211E]" id="example-copy-2">
+                                <p class="font-fraunces font-bold text-xs text-[#D85A1B]">Travailler au milieu du désordre permanent.</p>
+                                <p><strong>(Before)</strong> Ton bureau est enseveli sous les papiers, les tasses vides et les câbles emmêlés. Tu perds 20 minutes chaque matin à chercher tes notes et tu commences stressé.</p>
+                                <p><strong>(After)</strong> Imagine un espace minimaliste, ordonné, propice à une concentration maximale où tu te sens serein et efficace dès la première seconde.</p>
+                                <p><strong>(Bridge)</strong> Notre service d'organisation d'espace à domicile réagence ton bureau en une seule après-midi.</p>
+                                <p class="font-bold">📌 Demander mon diagnostic d'espace gratuit. (CTA)</p>
+                            </div>
+                        </div>
+                        <button onclick="copyElementText('example-copy-2')" class="brutal-btn-secondary py-2 text-xxs w-full text-center flex items-center justify-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier l'exemple BAB
+                        </button>
+                    </div>
+
+                    <!-- Case 3: FAB (Generic productivity / software) -->
+                    <div class="brutal-card p-6 bg-white space-y-3 flex flex-col justify-between">
+                        <div>
+                            <span class="badge-mono block mb-2">Exemple 3 : Le Framework FAB</span>
+                            <h4 class="font-fraunces font-bold text-sm text-[#0B0A09]">Application de gestion de tâches</h4>
+                            <div class="bg-[#F9F6F0] p-4 border border-[#1B1714] font-sans rounded space-y-2 leading-relaxed text-[#25211E]" id="example-copy-3">
+                                <p class="font-fraunces font-bold text-xs text-[#D85A1B]">La clarté au service de ton quotidien.</p>
+                                <p><strong>(Features)</strong> Notre application intègre un calendrier synchronisé en temps réel, un système de glisser-déposer de tâches et un mode de priorisation automatique intelligent.</p>
+                                <p><strong>(Advantages)</strong> Elle regroupe tous tes projets sur un seul écran et t'envoie des rappels discrets uniquement pour tes tâches prioritaires de la journée.</p>
+                                <p><strong>(Benefits)</strong> Tu gagnes une heure de planification chaque jour et tu peux enfin quitter ton travail à l'heure, l'esprit léger et l'organisation validée.</p>
+                                <p class="font-bold">📌 Créer mon compte gratuit sans carte de crédit. (CTA)</p>
+                            </div>
+                        </div>
+                        <button onclick="copyElementText('example-copy-3')" class="brutal-btn-secondary py-2 text-xxs w-full text-center flex items-center justify-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier l'exemple FAB
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 10. Les 5 Erreurs Fréquentes -->
+            <section class="space-y-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">10/</span>
+                    <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Les 5 Erreurs Fréquentes à éviter</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-xs">
+                    <div class="bg-white border-2 border-[#1B1714] p-4 rounded space-y-1 shadow-[2px_2px_0px_#1B1714]">
+                        <strong class="text-[#D85A1B]">1. Copywriting vs Framework :</strong>
+                        <p class="text-[#6E6257] text-[11px]">Confondre copywriting (les mots d'impact) et framework (la structure invisible).</p>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-4 rounded space-y-1 shadow-[2px_2px_0px_#1B1714]">
+                        <strong class="text-[#D85A1B]">2. Offre Floue :</strong>
+                        <p class="text-[#6E6257] text-[11px]">Proposer un service sans format, sans livrable précis ni résultat clair.</p>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-4 rounded space-y-1 shadow-[2px_2px_0px_#1B1714]">
+                        <strong class="text-[#D85A1B]">3. Éparpillement LP :</strong>
+                        <p class="text-[#6E6257] text-[11px]">Créer une Landing Page avec plusieurs actions possibles au lieu d'une unique action claire.</p>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-4 rounded space-y-1 shadow-[2px_2px_0px_#1B1714]">
+                        <strong class="text-[#D85A1B]">4. Inconsistance de Ton :</strong>
+                        <p class="text-[#6E6257] text-[11px]">Changer de thèmes, de ton et d'angles à chaque post sur les réseaux.</p>
+                    </div>
+                    <div class="bg-white border-2 border-[#1B1714] p-4 rounded space-y-1 shadow-[2px_2px_0px_#1B1714]">
+                        <strong class="text-[#D85A1B]">5. Dispersion de canaux :</strong>
+                        <p class="text-[#6E6257] text-[11px]">S'éparpiller partout au lieu de maîtriser un canal d'acquisition pilier.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-[#1B1714]">
+
+            <!-- 11. Ton Plan d'Action -->
+            <section class="space-y-6">
+                <div class="flex items-baseline justify-between">
+                    <div class="flex items-baseline gap-3">
+                        <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">11/</span>
+                        <h2 class="font-fraunces text-3xl font-bold text-[#0B0A09]">Ton Plan d'Action : L'Ordre de Travail</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-[#6E6257] font-dm-mono">Avancement :</span>
+                        <span class="font-dm-mono text-sm text-[#D85A1B] font-bold" id="checklist-progress">0%</span>
+                    </div>
+                </div>
+                
+                <p class="text-xs text-[#6E6257] max-w-3xl leading-relaxed">
+                    Pour ne pas te perdre, tu devez construire ton système dans un ordre très précis. Coche tes accomplissements au fil de ton accompagnement :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="checklist-container">
+                    <!-- Checklist injectée par JS -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ================= SECTION GLOSSAIRE & QUIZ INTERACTIF ================= -->
+        <div id="dico-section" class="bg-white border-2 border-[#1B1714] p-8 rounded shadow-[4px_4px_0px_#1B1714] space-y-8 animate-fadeIn">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#1B1714] pb-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-dm-mono text-sm text-[#D85A1B] font-bold">Dico & Quiz/</span>
+                    <h2 class="font-fraunces text-2xl font-bold text-[#0B0A09]">L'Encyclopédie Interactive & Quiz d'Auto-Évaluation</h2>
+                </div>
+                <span class="text-xs font-dm-mono text-[#D85A1B] bg-[#F3C2A9] px-3 py-1 rounded border border-[#1B1714] font-bold shadow-[2px_2px_0px_#1B1714]">Théorie validée</span>
+            </div>
+
+            <!-- Grille complète du Glossaire d'un seul coup (Pas de champ de recherche) -->
+            <div class="space-y-4">
+                <div id="dico-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Populated by JavaScript on load -->
+                </div>
+            </div>
+
+            <!-- Interactive Quiz -->
+            <div class="border-t-2 border-[#1B1714] pt-8 space-y-4">
+                <h3 class="font-fraunces text-xl font-bold text-[#0B0A09] flex items-center gap-2">
+                    <i data-lucide="award" class="text-[#D85A1B]"></i> Teste tes réflexes de vente
+                </h3>
+                <div id="quiz-block" class="bg-[#F9F6F0] p-6 border-2 border-[#1B1714] rounded">
+                    <!-- Populated by JavaScript on load -->
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-[#1B1714]">
+
+        <!-- ================= SECTION FEUILLE DE ROUTE DE PRÉPARATION (HOMEWORK DE SÉANCE) ================= -->
+        <section id="roadmap-prep" class="bg-white p-8 border-2 border-[#1B1714] rounded shadow-[4px_4px_0px_#1B1714] space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#1B1714] pb-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-[#0B0A09] text-white p-3 rounded">
+                        <i data-lucide="clipboard-list" class="w-6 h-6 text-[#D85A1B]"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-fraunces text-2xl font-bold text-[#0B0A09]">Ta Feuille de Route de Préparation</h2>
+                        <p class="text-xs text-[#6E6257] mt-0.5">Prépare notre prochaine séance de travail stratégique avec Laetitia.</p>
+                    </div>
+                </div>
+                <span class="text-xs font-dm-mono uppercase bg-[#F3C2A9] text-[#0B0A09] px-3 py-1.5 rounded font-bold border border-[#1B1714] shadow-[2px_2px_0px_#1B1714]">
+                    Homework Obligatoire
+                </span>
+            </div>
+
+            <div class="bg-[#F9F6F0] p-6 border border-[#1B1714] space-y-2 text-xs leading-relaxed rounded">
+                <h4 class="font-fraunces font-bold text-[#0B0A09] text-sm">Le mot de Laetitia :</h4>
+                <p class="text-[#6E6257]">
+                    Pour notre prochaine séance, nous allons concevoir l'architecture de ton système d'acquisition : ta page vitrine, tes Landing Pages de conversion et tes lignes de contenu. J'ai besoin que tu prépares ces éléments de réflexion. <strong class="text-[#0B0A09]">Ne cherche pas la perfection, écris tes idées de manière brute sur le papier !</strong>
+                </p>
+            </div>
+
+            <div class="space-y-8 text-xs font-sans">
+                <!-- Étape 1 : Ta Page Vitrine -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#0B0A09] text-[#F3C2A9] font-dm-mono font-bold w-6 h-6 rounded-full flex items-center justify-center">1</span>
+                            <h3 class="font-fraunces font-bold text-lg text-[#0B0A09]">Étape 1 : Ta Page Vitrine (Le point de ralliement)</h3>
+                        </div>
+                    </div>
+                    <p class="text-[#6E6257] pl-8">
+                        Contrairement à une Landing Page, ta page vitrine est le lieu d'exploration de tes prospects. Elle doit rassurer et orienter.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pl-8">
+                        <div class="space-y-2">
+                            <label class="block font-dm-mono uppercase text-[#0B0A09] font-bold text-[10px]">Ta Section Hero (La première impression) :</label>
+                            <p class="text-xxs text-[#6E6257] leading-relaxed">Réfléchis à ton grand titre (Headline) et ton sous-titre. En moins de 3 secondes, le visiteur doit comprendre : ce que tu fais, pour qui, et ton bénéfice principal.</p>
+                            <input type="text" id="roadmap-hero-title" oninput="saveRoadmap()" placeholder="Ex: Révéler ta valeur ajoutée et repositionner ton offre..." class="w-full bg-[#F9F6F0] border-2 border-[#1B1714] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#D85A1B]">
+                            <input type="text" id="roadmap-hero-sub" oninput="saveRoadmap()" placeholder="Ex: Devenir un expert augmenté par l'IA plutôt qu'un prestataire menacé..." class="w-full bg-[#F9F6F0] border-2 border-[#1B1714] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] mt-2">
+                        </div>
+                        <div class="space-y-2 flex flex-col justify-between">
+                            <div>
+                                <label class="block font-dm-mono uppercase text-[#0B0A09] font-bold text-[10px] mb-1">L'histoire (Le À Propos / Storytelling) :</label>
+                                <p class="text-xxs text-[#6E6257] leading-relaxed mb-1">Prépare quelques lignes de storytelling sur ton parcours. Pourquoi fais-tu ce métier ? Quelle est ta méthode unique ?</p>
+                                <textarea id="roadmap-story" oninput="saveRoadmap()" rows="3" placeholder="Ex: J'ai passé 10 ans sur le terrain à constater cette erreur critique de pricing..." class="w-full bg-[#F9F6F0] border-2 border-[#1B1714] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#D85A1B]"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Copyable prompt for Step 1 -->
+                    <div class="pl-8 pt-2">
+                        <div class="bg-amber-50 border border-amber-300 rounded p-4 text-xxs text-[#1B1714] space-y-2 font-sans">
+                            <span class="font-dm-mono font-bold uppercase text-[#D85A1B] flex items-center gap-1 text-[10px]">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> PROMPT D'AIDE IA : CRÉATION DU SITE VITRINE & STORYTELLING
+                            </span>
+                            <p class="text-[#6E6257]">Copie-colle ce prompt dans ton IA préférée pour l'alimenter avec tes réflexions et générer ton histoire de marque de manière mémorable :</p>
+                            <pre id="prompt-vitrine" class="bg-white p-3 rounded border border-amber-200 overflow-x-auto whitespace-pre-wrap font-mono text-[9px] text-gray-700">"Aide-moi à concevoir la page vitrine de mon site web. Je suis dans l'activité de : [INSÈRE TON ACTIVITÉ]. Rédige-moi 3 idées de titres accrocheurs (Headline) et de sous-titres orientés bénéfices client pour ma section Hero. En complément, utilise ces notes de storytelling pour rédiger une section 'À propos' chaleureuse, honnête et sincère de 150 mots maximum en me tutoyant : [INSÈRE ICI TES SOUVENIRS / NOTES DE STORYTELLING / POURQUOI TU FAIS CE MÉTIER]"</pre>
+                            <button onclick="copyElementText('prompt-vitrine')" class="brutal-btn-primary py-1.5 px-3 text-[9px] font-dm-mono flex items-center gap-1 shadow-sm mt-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copier le prompt de l'étape 1
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[#1B1714]/10">
+
+                <!-- Étape 2 : Idéation de ton Entonnoir (Prompt à chaque étape) -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#0B0A09] text-[#F3C2A9] font-dm-mono font-bold w-6 h-6 rounded-full flex items-center justify-center">2</span>
+                        <h3 class="font-fraunces font-bold text-lg text-[#0B0A09]">Étape 2 : Idéation de ton Entonnoir (Lead Magnets & LP)</h3>
+                    </div>
+                    <p class="text-[#6E6257] pl-8">
+                        Nous allons structurer ton parcours client selon les 3 niveaux de maturité. Écris tes idées brutes pour chaque étape :
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pl-8">
+                        <!-- TOFU -->
+                        <div class="bg-[#F9F6F0] p-5 rounded border border-[#1B1714] space-y-2 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="font-dm-mono text-[10px] text-[#D85A1B] font-bold block">TOFU (Haut de l'entonnoir)</span>
+                                <h4 class="font-fraunces font-bold text-[#0B0A09] mb-1">Niveau 1 — L'Acquisition</h4>
+                                <p class="text-xxs text-[#6E6257] leading-relaxed mb-2">Quel guide PDF, checklist ou template simple pourrais-tu offrir pour résoudre un mini-problème immédiat de ta cible ?</p>
+                                <textarea id="roadmap-lm" oninput="saveRoadmap()" rows="3" placeholder="Ex: La checklist des 8 étapes pour concevoir son offre..." class="w-full bg-white border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] mb-2 font-sans"></textarea>
+                            </div>
+                            
+                            <!-- Prompt TOFU -->
+                            <div class="bg-amber-50 p-3 rounded border border-amber-200 text-xxs space-y-2 font-sans">
+                                <span class="font-dm-mono font-bold uppercase text-[#D85A1B] text-[8px] block">PROMPT NIVEAU 1</span>
+                                <pre id="prompt-tofu" class="bg-white p-2 rounded border border-amber-100 overflow-x-auto whitespace-pre-wrap font-mono text-[8px] text-gray-700">"Suggère-moi 5 idées de Lead Magnets gratuits ultra-attrayants (checklist, PDF court, template Notion) pour ma cible : [INSÈRE TA CIBLE]. L'objectif est de résoudre le problème précis de : [INSÈRE LE PROBLÈME PRINCIPAL DE TA CIBLE]."</pre>
+                                <button onclick="copyElementText('prompt-tofu')" class="bg-[#0B0A09] text-white py-1.5 px-2 text-[8px] rounded hover:bg-[#D85A1B] transition-colors w-full text-center flex items-center justify-center gap-1 font-dm-mono uppercase font-bold">
+                                    <i data-lucide="copy" class="w-2.5 h-2.5"></i> Copier Prompt TOFU
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MOFU -->
+                        <div class="bg-[#F9F6F0] p-5 rounded border border-[#1B1714] space-y-2 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="font-dm-mono text-[10px] text-[#D85A1B] font-bold block">MOFU (Milieu de l'entonnoir)</span>
+                                <h4 class="font-fraunces font-bold text-[#0B0A09] mb-1">Niveau 2 — L'Éducation</h4>
+                                <p class="text-xxs text-[#6E6257] leading-relaxed mb-2">Quel format interactif (Masterclass offerte de 30 min, webinaire, audit vidéo de 15 min) envisages-tu ?</p>
+                                <textarea id="roadmap-engagement" oninput="saveRoadmap()" rows="3" placeholder="Ex: Un audit vidéo gratuit de ton site vitrine en 15 minutes..." class="w-full bg-white border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] mb-2 font-sans"></textarea>
+                            </div>
+
+                            <!-- Prompt MOFU -->
+                            <div class="bg-amber-50 p-3 rounded border border-amber-200 text-xxs space-y-2 font-sans">
+                                <span class="font-dm-mono font-bold uppercase text-[#D85A1B] text-[8px] block">PROMPT NIVEAU 2</span>
+                                <pre id="prompt-mofu" class="bg-white p-2 rounded border border-amber-100 overflow-x-auto whitespace-pre-wrap font-mono text-[8px] text-gray-700">"Pour mon offre intermédiaire qui est : [INSÈRE TON IDÉE DE FORMAT D'ENGAGEMENT/MASTERCLASS], crée la structure d'un webinaire ou d'une vidéo explicative de 15 minutes. Rédige le titre principal, les 3 grands points à aborder pour éduquer mon prospect, et la transition vers l'appel d'action payant."</pre>
+                                <button onclick="copyElementText('prompt-mofu')" class="bg-[#0B0A09] text-white py-1.5 px-2 text-[8px] rounded hover:bg-[#D85A1B] transition-colors w-full text-center flex items-center justify-center gap-1 font-dm-mono uppercase font-bold">
+                                    <i data-lucide="copy" class="w-2.5 h-2.5"></i> Copier Prompt MOFU
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- BOFU -->
+                        <div class="bg-[#F9F6F0] p-5 rounded border border-[#1B1714] space-y-2 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="font-dm-mono text-[10px] text-[#D85A1B] font-bold block">BOFU (Bas de l'entonnoir)</span>
+                                <h4 class="font-fraunces font-bold text-[#0B0A09] mb-1">Niveau 3 — Les Objections</h4>
+                                <p class="text-xxs text-[#6E6257] leading-relaxed mb-2">Liste les objections majeures que tes clients te sortent toujours avant d'acheter ton offre payante.</p>
+                                <div id="roadmap-objections-container" class="space-y-1.5 mb-2">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+                                <button onclick="addObjectionField()" class="text-xxs text-[#D85A1B] hover:text-[#0B0A09] flex items-center gap-1 font-bold mt-1 mb-2">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter une objection
+                                </button>
+                            </div>
+
+                            <!-- Prompt BOFU -->
+                            <div class="bg-amber-50 p-3 rounded border border-amber-200 text-xxs space-y-2 font-sans">
+                                <span class="font-dm-mono font-bold uppercase text-[#D85A1B] text-[8px] block">PROMPT NIVEAU 3</span>
+                                <pre id="prompt-bofu" class="bg-white p-2 rounded border border-amber-100 overflow-x-auto whitespace-pre-wrap font-mono text-[8px] text-gray-700">"Voici les 3 plus grandes objections de mes prospects : [INSÈRE TES OBJECTIONS]. Rédige-moi une section FAQ (Foire Aux Questions) pour ma page de vente qui retourne chacune de ces objections en un argument rationnel, rassurant et positif."</pre>
+                                <button onclick="copyElementText('prompt-bofu')" class="bg-[#0B0A09] text-white py-1.5 px-2 text-[8px] rounded hover:bg-[#D85A1B] transition-colors w-full text-center flex items-center justify-center gap-1 font-dm-mono uppercase font-bold">
+                                    <i data-lucide="copy" class="w-2.5 h-2.5"></i> Copier Prompt BOFU
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[#1B1714]/10">
+
+                <!-- Étape 3 : Idéation de ta Stratégie de Contenu -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#0B0A09] text-[#F3C2A9] font-dm-mono font-bold w-6 h-6 rounded-full flex items-center justify-center">3</span>
+                        <h3 class="font-fraunces font-bold text-lg text-[#0B0A09]">Étape 3 : Idéation de ta Stratégie de Contenu</h3>
+                    </div>
+                    <p class="text-[#6E6257] pl-8">
+                        Le contenu est le carburant de ton moteur de vente. Esquisse 3 idées de posts pour alimenter ton écosystème :
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pl-8 text-xs">
+                        <div class="p-5 bg-white border border-[#1B1714] rounded space-y-2 shadow-sm">
+                            <h4 class="font-fraunces font-bold text-sm text-[#D85A1B]">1. Post pour ATTIRER</h4>
+                            <p class="text-xxs text-[#6E6257] leading-relaxed">Appuie sur un problem douloureux de ta cible et propose une astuce concrète.</p>
+                            <textarea id="roadmap-post-attirer" oninput="saveRoadmap()" rows="3" placeholder="Ex: Décrire la frustration de passer des heures sur des tâches répétitives..." class="w-full bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] font-sans"></textarea>
+                        </div>
+                        <div class="p-5 bg-white border border-[#1B1714] rounded space-y-2 shadow-sm">
+                            <h4 class="font-fraunces font-bold text-sm text-[#C29B38]">2. Post pour RASSURER</h4>
+                            <p class="text-xxs text-[#6E6257] leading-relaxed">Une étude de cas, le résultat d'un client (Avant/Après), ou l'explication de ta méthode unique.</p>
+                            <textarea id="roadmap-post-rassurer" oninput="saveRoadmap()" rows="3" placeholder="Ex: Comment un client a divisé son stress par deux en réorganisant sa semaine..." class="w-full bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] font-sans"></textarea>
+                        </div>
+                        <div class="p-5 bg-white border border-[#1B1714] rounded space-y-2 shadow-sm">
+                            <h4 class="font-fraunces font-bold text-sm text-[#0F0E0C]">3. Post pour CONVERTIR</h4>
+                            <p class="text-xxs text-[#6E6257] leading-relaxed">Présentation directe de ton offre payante ou de ton Lead Magnet avec appel à l'action.</p>
+                            <textarea id="roadmap-post-convertir" oninput="saveRoadmap()" rows="3" placeholder="Ex: Présentation de mon nouveau forfait et appel à réserver un appel..." class="w-full bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] font-sans"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Copyable prompt for Step 3 -->
+                    <div class="pl-8 pt-2">
+                        <div class="bg-amber-50 border border-amber-300 rounded p-4 text-xxs text-[#1B1714] space-y-2 font-sans">
+                            <span class="font-dm-mono font-bold uppercase text-[#D85A1B] flex items-center gap-1 text-[10px]">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> PROMPT D'AIDE IA : RÉDACTION DE POSTS PERSUASIFS
+                            </span>
+                            <p class="text-[#6E6257]">Donne ces angles à l'IA pour qu'elle te génère des brouillons de publications d'excellence :</p>
+                            <pre id="prompt-contenus" class="bg-white p-3 rounded border border-amber-200 overflow-x-auto whitespace-pre-wrap font-mono text-[9px] text-gray-700">"Génère-moi 3 posts pour les réseaux sociaux en me tutoyant, sur un ton très direct, franc et authentique (pas de jargon d'école ou d'introduction pompeuse, va droit au but).
+Post 1 (ATTIRER) : Rédige une accroche forte et 3 lignes percutantes sur ce problème client : [SAISIS TON IDÉE DE POST D'ATTRACTION].
+Post 2 (RASSURER) : Rédige un récit structuré basé sur cette histoire/méthode : [SAISIS TON IDÉE DE POST DE RÉASSURANCE].
+Post 3 (CONVERTIR) : Propose un appel à l'action simple et sans chichi pour cette offre : [SAISIS TON IDÉE DE POST DE CONVERSION]."</pre>
+                            <button onclick="copyElementText('prompt-contenus')" class="brutal-btn-primary py-1.5 px-3 text-[9px] font-dm-mono flex items-center gap-1 shadow-sm mt-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copier le prompt de l'étape 3
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[#1B1714]/10">
+
+                <!-- Étape 4 : Tableau Douleurs / Bénéfices -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#0B0A09] text-[#F3C2A9] font-dm-mono font-bold w-6 h-6 rounded-full flex items-center justify-center">4</span>
+                        <h3 class="font-fraunces font-bold text-lg text-[#0B0A09]">Étape 4 : L'Exercice fondamental (Tableau Douleurs/Bénéfices)</h3>
+                    </div>
+                    <p class="text-[#6E6257] pl-8">
+                        C'est ta matière brute de persuasion. Remplis ce tableau à deux colonnes pour isoler les frustrations exactes de ton client idéal (colonne gauche) et y associer les bénéfices positifs correspondants (colonne droite).
+                    </p>
+                    <div class="pl-8 space-y-4">
+                        <div class="border-2 border-[#1B1714] rounded overflow-hidden shadow-[2px_2px_0px_#1B1714]">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-[#0B0A09] text-[#F9F6F0] font-dm-mono uppercase text-xxs tracking-wider border-b-2 border-[#1B1714]">
+                                    <tr>
+                                        <th class="p-4 w-1/2 border-r-2 border-[#1B1714]">Frustrations & Douleurs du Prospect (Mots bruts)</th>
+                                        <th class="p-4 w-1/2">Bénéfices concrets apportés par ton Offre</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roadmap-table-body" class="divide-y-2 divide-[#1B1714] bg-white">
+                                    <!-- Populated dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <button onclick="addProbBenefitRow()" class="brutal-btn-secondary py-2 text-xxs flex items-center gap-2 shadow-sm">
+                            <i data-lucide="plus" class="w-4 h-4 text-[#D85A1B]"></i> Ajouter une ligne de travail
+                        </button>
+                    </div>
+                    
+                    <!-- Copyable prompt for Step 4 -->
+                    <div class="pl-8 pt-2">
+                        <div class="bg-amber-50 border border-amber-300 rounded p-4 text-xxs text-[#1B1714] space-y-2 font-sans">
+                            <span class="font-dm-mono font-bold uppercase text-[#D85A1B] flex items-center gap-1 text-[10px]">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> PROMPT D'AIDE IA : TRADUCTION DE DOULEURS EN BÉNÉFICES CONCRETS
+                            </span>
+                            <p class="text-[#6E6257]">Fais travailler l'IA sur la valeur ajoutée de ton offre pour formuler des bénéfices parfaits :</p>
+                            <pre id="prompt-benefices" class="bg-white p-3 rounded border border-amber-200 overflow-x-auto whitespace-pre-wrap font-mono text-[9px] text-gray-700">"Voici une liste de frustrations concrètes vécues par mes clients : [RAPPORTE ICI LES IDÉES DE DOULEURS SAISIES À GAUCHE]. 
+Pour mon offre qui consiste à [METS LE NOM / DESCRIPTION COURTE DE TON OFFRE], formule en face de chaque frustration le bénéfice concret, immédiat et émotionnel que j'apporte. Ne fais pas de promesses exagérées ou fumeuses, reste terre-à-terre, axé sur les résultats."</pre>
+                            <button onclick="copyElementText('prompt-benefices')" class="brutal-btn-primary py-1.5 px-3 text-[9px] font-dm-mono flex items-center gap-1 shadow-sm mt-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copier le prompt de l'étape 4
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Road Map Actions -->
+            <div class="border-t-2 border-[#1B1714] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-[#6E6257] text-center sm:text-left leading-relaxed">
+                    ✨ <strong class="text-[#0B0A09]">Ton avancement est enregistré automatiquement dans ton navigateur.</strong><br>Exporte ta préparation pour l'avoir sous les yeux lors de notre rendez-vous stratégique.
+                </p>
+                <div class="flex flex-wrap gap-2 justify-center sm:justify-end">
+                    <button onclick="clearRoadmapData()" class="brutal-btn-secondary py-2 text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="trash-2" class="w-4 h-4 text-red-600"></i> Tout effacer
+                    </button>
+                    <button onclick="exportToWord()" class="brutal-btn-primary py-2 text-xs bg-slate-800 hover:bg-slate-700 text-white flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="file-text" class="w-4 h-4 text-[#F3C2A9]"></i> Exporter en Word (.doc)
+                    </button>
+                    <button onclick="exportToPDF()" class="brutal-btn-primary py-2 text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="file-down" class="w-4 h-4 text-white"></i> Exporter en PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-[#1B1714] bg-white py-12 px-6 mt-16 font-sans">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="font-dm-mono text-xs uppercase bg-[#0B0A09] text-[#F3C2A9] px-3 py-1 rounded font-bold">L'Atelier Business</span>
+                    <span class="font-fraunces font-bold text-lg text-[#0B0A09]">by <span class="italic text-[#D85A1B] font-bold">LG</span></span>
+                </div>
+                <p class="max-w-sm leading-relaxed text-xs text-[#6E6257]">
+                    Accompagnement d'excellence & ingénierie de vente pour les indépendants et les dirigeants. Conçu avec rigueur par <strong class="text-black">Laetitia Gabard</strong>.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-12 text-xs font-bold font-dm-mono">
+                <div>
+                    <h5 class="text-[#0B0A09] uppercase mb-4 text-[#D85A1B]">Ressources</h5>
+                    <ul class="space-y-1.5 text-xxs text-[#6E6257] font-sans font-normal">
+                        <li><a href="#guide" class="hover:text-[#D85A1B] transition-colors">Les 4 Piliers</a></li>
+                        <li><a href="#dico-section" class="hover:text-[#D85A1B] transition-colors">Dico du Digital</a></li>
+                        <li><a href="#roadmap-prep" class="hover:text-[#D85A1B] transition-colors">Feuille de Route</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto border-t border-[#1B1714]/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between text-[#6E6257] text-[10px]">
+            <span>© 2026 L'Atelier Business by LG. Tous droits réservés.</span>
+            <span>Écritures d'impact stratégique.</span>
+        </div>
+    </footer>
+
+    <!-- Core App Interactive Logic -->
+    <script>
+        // Glossary data (Chapter 5)
+        const dictionary = [
+            { 
+                term: "L'Offre", 
+                definition: "La brique de valeur fondamentale de ton activité. C'est la conceptualisation de ta transformation commerciale, incluant ton format de délivrabilité, ta structure de prix et la valeur perçue. Ce n'est pas un fichier informatique, c'est ta proposition de valeur commerciale.", 
+                syn: "produit, prestation, forfait" 
+            },
+            { 
+                term: "Landing Page (LP)", 
+                definition: "Une page d'atterrissage sur-mesure isolée. Sa règle absolue est de n'avoir aucun menu externe, aucun lien secondaire, ni aucune distraction possible pour ton visiteur. Elle se concentre sur un seul objectif : amener à agir ou s'en aller.", 
+                syn: "page de capture, page d'atterrissage, optin" 
+            },
+            { 
+                term: "Tunnel de Vente", 
+                definition: "La structure complète reliant ton acquisition (réseaux sociaux, posts) à tes pages. C'est le parcours logique et l'expérience de ton client.", 
+                syn: "funnel, entonnoir" 
+            },
+            { 
+                term: "Copywriting", 
+                definition: "Le choix chirurgical et l'art d'agencer les mots pour faire passer à l'action. C'est l'habillage, la chair et l'émotion de ton message.", 
+                syn: "rédaction de contenu, persuasion" 
+            },
+            { 
+                term: "Framework", 
+                definition: "Le plan d'organisation psychologique de tes écrits (PAS, BAB, AIDA). Il sert à structurer la progression logique de ton message.", 
+                syn: "squelette, structure, modèle" 
+            },
+            { 
+                term: "Storytelling", 
+                definition: "La mise en scène de ton histoire ou d'un cas client. Il humanise ta marque et prouve ton expertise sans jamais paraître arrogant ou commercial.", 
+                syn: "narration, témoignage, étude de cas" 
+            },
+            { 
+                term: "Ligne Éditoriale", 
+                definition: "La charte directrice de ton contenu. Elle définit tes 3 à 5 thématiques phares, ton style, ta fréquence d'expression et ton rythme d'envoi.", 
+                syn: "colonne vertébrale, charte d'écriture" 
+            },
+            { 
+                term: "Lead Magnet", 
+                definition: "Une ressource gratuite de haute valeur délivrée de manière instantanée en échange d'un email. Elle résout une micro-douleur pour créer de la confiance.", 
+                syn: "aimant à lead, gratuit" 
+            }
+        ];
+
+        // Checklist Action Plan items (Chapter 11) - Suppressed step references
+        const checklistItems = [
+            { id: "step-1", text: "Isoler ma Cible & valider ses envies concrètes" },
+            { id: "step-2", text: "Définir la douleur majeure de mon client et ce que ça lui coûte" },
+            { id: "step-3", text: "Bâtir l'Offre payante et rédiger sa Promesse en temps" },
+            { id: "step-4", text: "Tracer mon entonnoir de conversion de l'Attention à l'Achat" },
+            { id: "step-5", text: "Sélectionner mon canal d'acquisition pilier" },
+            { id: "step-6", text: "Poser mes 3 à 5 thématiques de Ligne Éditoriale" },
+            { id: "step-7", text: "Structurer et rédiger le squelette de ma Landing Page" },
+            { id: "step-8", text: "Faire le tutoriel d'écriture IA pour polir ma Page de Vente" }
+        ];
+
+        // Pedagogical Knowledge Quiz - 5 questions total
+        const quizQuestions = [
+            {
+                question: "Quelle est la différence fondamentale entre l'Offre et la Landing Page ?",
+                options: [
+                    "La Landing Page est le concept intellectuel de ta valeur ; l'Offre est le fichier de code.",
+                    "L'Offre est le concept de ce que tu livres (valeur, format, prix) ; la Landing Page est la page web autonome qui la présente.",
+                    "Il n'y a aucune différence, ce sont deux termes identiques."
+                ],
+                correct: 1,
+                explanation: "Exact ! L'offre est l'objet d'échange de valeur, tandis que la Landing Page est le support de conversion."
+            },
+            {
+                question: "Pourquoi est-il crucial de supprimer les menus de navigation sur une Landing Page ?",
+                options: [
+                    "Pour alléger la page et économiser de la bande passante.",
+                    "Pour éliminer les distractions et limiter les choix du visiteur à l'action unique de conversion ou la sortie.",
+                    "C'est une vieille règle obsolète."
+                ],
+                correct: 1,
+                explanation: "C'est ça. Le paradoxe du choix prouve que trop d'options de fuite paralysent le taux de conversion."
+            },
+            {
+                question: "Dans le framework PAS, que signifie l'étape 'Agitation' ?",
+                options: [
+                    "Bousculer physiquement le client pour le réveiller.",
+                    "Montrer les conséquences à moyen terme si le problème n'est pas résolu, afin de souligner l'urgence d'agir.",
+                    "Parler très vite dans ses vidéos de présentation."
+                ],
+                correct: 1,
+                explanation: "Excellent ! L'agitation consiste à projeter le prospect dans les conséquences négatives de son inaction pour déclencher la prise de conscience."
+            },
+            {
+                question: "Quel est le but premier d'un Lead Magnet (aimant à prospects) ?",
+                options: [
+                    "Générer un chiffre d'affaires immédiat.",
+                    "Obtenir l'adresse email d'un visiteur qualifié en échange d'une résolution de problème rapide et gratuite.",
+                    "Présenter l'historique complet de ta société."
+                ],
+                correct: 1,
+                explanation: "Exactement ! Le Lead Magnet est le point d'entrée de ton entonnoir, il transforme un visiteur anonyme en prospect identifiable."
+            },
+            {
+                question: "Quelle est la différence fondamentale entre le Copywriting et le Framework ?",
+                options: [
+                    "Le Copywriting est la structure invisible du texte, le Framework désigne les mots choisis.",
+                    "Le Copywriting désigne les mots rédigés et le ton d'impact, tandis que le Framework est la structure d'organisation psychologique invisible.",
+                    "Ce sont deux techniques informatiques réservées aux développeurs."
+                ],
+                correct: 1,
+                explanation: "Parfait ! Le framework est le squelette de ton texte de vente, et le copywriting constitue les muscles et l'habillage qui créent l'émotion."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        // Homework preparation structure (Roadmap Section) - Generic Placeholder Defaults
+        let roadmapData = {
+            heroTitle: "",
+            heroSub: "",
+            storytelling: "",
+            leadMagnet: "",
+            engagement: "",
+            objections: [
+                "C'est trop cher pour mon budget actuel.",
+                "Je n'ai pas le temps de m'y consacrer cette semaine.",
+                "Est-ce que cette solution s'adapte vraiment à mon type de profil ?"
+            ],
+            postAttirer: "",
+            postRassurer: "",
+            postConvertir: "",
+            probBenefits: [
+                { prob: "Je passe trop de temps sur l'administratif complexe.", benefit: "Notre méthode d'automatisation te libère 5h d'esprit par semaine." },
+                { prob: "J'ai peur de ne pas réussir à utiliser l'outil seul.", benefit: "Nous t'accompagnons pas à pas avec un tutoriel vidéo simple de 10 min." }
+            ]
+        };
+
+        // Funnel Section data controller
+        const funnelLevels = {
+            1: {
+                title: "Niveau 1 : Le Lead (L'Acquisition)",
+                friction: "Friction ultra-faible",
+                stade: "Étape : Attention & Intérêt (Découverte de l'écosystème)",
+                desc: "Ton prospect vient d'identifier sa douleur ou de te lire sur LinkedIn. Il n'est pas encore prêt à dépenser d'argent ni de temps. Tu devez capturer ses coordonnées avec une Landing Page épurée et l'échange d'une ressource d'une valeur incontestable.",
+                example: "Un document PDF de 5 pages, une checklist concrète ou un template Notion.",
+                error: "Lui demander son numéro de téléphone ou sa taille d'entreprise dès ce premier contact gratuit."
+            },
+            2: {
+                title: "Niveau 2 : Le Nurturing (L'Éducation)",
+                friction: "Friction moyenne",
+                stade: "Étape : Considération & Intention (Évaluation de ton expertise)",
+                desc: "Le prospect est conscient de son problème et cherche activement des solutions. Ici, tu lui proposes d'investir un peu de son temps pour éprouver concrètement ta pédagogie et ton autorité.",
+                example: "Inscription à une Masterclass en direct de 30 minutes, un audit vidéo personnalisé de 15 minutes.",
+                error: "Faire une présentation commerciale agressive plutôt que d'apporter de la valeur actionnable."
+            },
+            3: {
+                title: "Niveau 3 : La Conversion (La Vente)",
+                friction: "Friction maximale",
+                stade: "Étape : Évaluation & Décision d'achat",
+                desc: "Ton prospect est convaincu par ta vision mais il a peur de faire une erreur ou de perdre son argent. Sa page de vente doit être exhaustive pour lever toutes ses objections et sécuriser l'achat.",
+                example: "Page de vente complète avec la structure et les bénéfices détaillés de ton offre payante.",
+                error: "Oublier de détailler sa méthode ou de mettre des témoignages concrets de clients (preuves sociales)."
+            }
+        };
+
+        // Lancement d'initialisation général au chargement
+        window.onload = function() {
+            try {
+                lucide.createIcons();
+                loadDicoList(dictionary);
+                loadChecklist();
+                renderQuiz();
+                loadRoadmapData();
+                selectTunnelLevel(1); // Set Initial interactive level
+            } catch (err) {
+                console.error("Erreur d'initialisation du guide interactif : ", err);
+            }
+        }
+
+        // Funnel Step Selection
+        function selectTunnelLevel(level) {
+            for(let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-lvl-${i}`);
+                if (btn) {
+                    if (i === level) {
+                        btn.className = "p-4 rounded border-2 border-[#1B1714] text-left bg-[#D85A1B] text-white transition-all transform scale-[1.02] shadow-[2px_2px_0px_#1B1714]";
+                    } else {
+                        btn.className = "p-4 rounded border-2 border-[#1B1714] text-left bg-[#F9F6F0] hover:bg-[#F3C2A9] text-[#0B0A09] transition-all";
+                    }
+                }
+            }
+
+            const info = funnelLevels[level];
+            const card = document.getElementById("tunnel-details-card");
+            if (card && info) {
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById("tunnel-title").innerText = info.title;
+                    document.getElementById("tunnel-friction").innerText = info.friction;
+                    document.getElementById("tunnel-stade").innerText = info.stade;
+                    document.getElementById("tunnel-desc").innerText = info.desc;
+                    document.getElementById("tunnel-example").innerText = info.example;
+                    document.getElementById("tunnel-error").innerText = info.error;
+                    card.style.opacity = '1';
+                }, 120);
+            }
+        }
+
+        // Glossary rendering logic
+        function loadDicoList(items) {
+            const list = document.getElementById("dico-list");
+            if (!list) return;
+            list.innerHTML = "";
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "brutal-card p-4 rounded cursor-pointer select-none bg-white";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-fraunces font-bold text-[#0B0A09] text-sm">${item.term}</h4>
+                        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D85A1B]"></i>
+                    </div>
+                    <p class="text-xs text-[#6E6257] leading-relaxed line-clamp-2" id="def-${item.term.replace(/\s+/g, '-')}">${item.definition}</p>
+                `;
+                card.onclick = () => {
+                    const el = document.getElementById(`def-${item.term.replace(/\s+/g, '-')}`);
+                    if (el) {
+                        el.classList.contains("line-clamp-2") ? el.classList.remove("line-clamp-2") : el.classList.add("line-clamp-2");
+                    }
+                };
+                list.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Quiz Logic
+        function renderQuiz() {
+            const quizContainer = document.getElementById("quiz-block");
+            if (!quizContainer) return;
+            const q = quizQuestions[currentQuizIndex];
+            
+            let optionsHtml = q.options.map((option, idx) => `
+                <button onclick="checkQuizAnswer(${idx})" class="w-full text-left p-3 rounded border-2 border-[#1B1714] hover:border-[#D85A1B] bg-white text-xs font-semibold transition-all flex items-center justify-between group shadow-[2px_2px_0px_#1B1714]">
+                    <span>${option}</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6257] group-hover:translate-x-1 transition-all"></i>
+                </button>
+            `).join("");
+
+            quizContainer.innerHTML = `
+                <div class="space-y-4">
+                    <span class="font-dm-mono text-[9px] uppercase tracking-widest text-[#6E6257] block">RÉFLEXES COMMERCIAUX — QUESTION ${currentQuizIndex + 1}/${quizQuestions.length}</span>
+                    <h4 class="font-fraunces text-[#0B0A09] font-bold text-sm leading-snug">${q.question}</h4>
+                    <div class="space-y-2 mt-2">
+                        ${optionsHtml}
+                    </div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded text-xs border border-dashed border-[#1B1714]"></div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function checkQuizAnswer(selectedIdx) {
+            const q = quizQuestions[currentQuizIndex];
+            const feedback = document.getElementById("quiz-feedback");
+            if (!feedback) return;
+            feedback.className = "p-4 rounded text-xs mt-3 block transition-all border-2 border-[#1B1714]";
+            
+            if (selectedIdx === q.correct) {
+                feedback.classList.add("bg-green-50", "text-green-800");
+                feedback.innerHTML = `
+                    <div class="font-bold flex items-center gap-1 mb-1"><i data-lucide="check" class="w-4 h-4 text-green-700"></i> Bravo ! C'est exactement ça.</div>
+                    <p>${q.explanation}</p>
+                    ${currentQuizIndex < quizQuestions.length - 1 ? 
+                    `<button onclick="nextQuizQuestion()" class="mt-3 brutal-btn-primary py-1 px-3 text-[10px]">Suivant</button>` : 
+                    `<button onclick="resetQuiz()" class="mt-3 brutal-btn-secondary py-1 px-3 text-[10px]">Recommencer</button>`}
+                `;
+            } else {
+                feedback.classList.add("bg-red-50", "text-red-800");
+                feedback.innerHTML = `
+                    <div class="font-bold flex items-center gap-1 mb-1"><i data-lucide="x" class="w-4 h-4 text-red-700"></i> Ce n'est pas tout à fait ça...</div>
+                    <p>Relis les explications ou retente une réponse !</p>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            renderQuiz();
+        }
+
+        // Action Plan Checklist Tracker
+        function loadChecklist() {
+            const container = document.getElementById("checklist-container");
+            if (!container) return;
+            container.innerHTML = "";
+            let checkedStates = JSON.parse(localStorage.getItem("lg_workbook_action_plan_v4") || "{}");
+            
+            checklistItems.forEach(item => {
+                const isChecked = checkedStates[item.id] ? "checked" : "";
+                const row = document.createElement("label");
+                row.className = `flex items-start gap-3 p-4 rounded border-2 border-[#1B1714] transition-all cursor-pointer shadow-[2px_2px_0px_#1B1714] ${isChecked ? 'bg-[#F3C2A9]/20' : 'bg-white hover:border-[#D85A1B]'}`;
+                row.innerHTML = `
+                    <input type="checkbox" id="${item.id}" ${isChecked} onchange="toggleChecklistItem('${item.id}')" class="mt-1 accent-[#D85A1B] h-4.5 w-4.5">
+                    <div class="text-xs ${isChecked ? 'line-through text-[#6E6257]' : 'text-[#0B0A09] font-bold'}">
+                        ${item.text}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            updateChecklistProgress();
+        }
+
+        function toggleChecklistItem(id) {
+            let checkedStates = JSON.parse(localStorage.getItem("lg_workbook_action_plan_v4") || "{}");
+            const element = document.getElementById(id);
+            if (element) {
+                checkedStates[id] = element.checked;
+            }
+            localStorage.setItem("lg_workbook_action_plan_v4", JSON.stringify(checkedStates));
+            loadChecklist();
+            showToast("Progression mise à jour !", "success");
+        }
+
+        function updateChecklistProgress() {
+            let checkedStates = JSON.parse(localStorage.getItem("lg_workbook_action_plan_v4") || "{}");
+            const total = checklistItems.length;
+            const checkedCount = Object.values(checkedStates).filter(Boolean).length;
+            const percentage = Math.round((checkedCount / total) * 100);
+            const prgEl = document.getElementById("checklist-progress");
+            if (prgEl) {
+                prgEl.innerText = `${percentage}%`;
+            }
+        }
+
+        // Custom UI Toasts
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            
+            let bg = "bg-[#0B0A09] border-2 border-[#1B1714]";
+            let text = "text-[#F9F6F0]";
+            let icon = "info";
+            
+            if (type === "success") {
+                bg = "bg-green-900 border-2 border-[#1B1714]";
+                icon = "check-circle";
+            } else if (type === "error") {
+                bg = "bg-red-950 border-2 border-[#1B1714]";
+                text = "text-red-200";
+                icon = "alert-triangle";
+            }
+            
+            toast.className = `${bg} ${text} p-4 rounded shadow-xl text-xs flex items-center gap-3 transition-all transform translate-y-2 opacity-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 text-[#D85A1B] flex-shrink-0"></i>
+                <div>${msg}</div>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+                toast.classList.add("translate-y-0", "opacity-100");
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-2", "opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Clipboard Copy Utility
+        function copyElementText(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                copyTextToClipboard(el.innerText);
+            }
+        }
+
+        function copyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Copié dans ton presse-papiers !", "success");
+            } catch (err) {
+                showToast("Erreur de copie", "error");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // ================= GESTION DES DONNÉES DE LA FEUILLE DE ROUTE =================
+        function loadRoadmapData() {
+            const saved = localStorage.getItem("lg_roadmap_prep_data_v4");
+            if (saved) {
+                try {
+                    roadmapData = JSON.parse(saved);
+                } catch(e) {}
+            }
+
+            document.getElementById("roadmap-hero-title").value = roadmapData.heroTitle || "";
+            document.getElementById("roadmap-hero-sub").value = roadmapData.heroSub || "";
+            document.getElementById("roadmap-story").value = roadmapData.storytelling || "";
+            document.getElementById("roadmap-lm").value = roadmapData.leadMagnet || "";
+            document.getElementById("roadmap-engagement").value = roadmapData.engagement || "";
+            document.getElementById("roadmap-post-attirer").value = roadmapData.postAttirer || "";
+            document.getElementById("roadmap-post-rassurer").value = roadmapData.postRassurer || "";
+            document.getElementById("roadmap-post-convertir").value = roadmapData.postConvertir || "";
+
+            renderObjections();
+            renderProbBenefitTable();
+        }
+
+        function saveRoadmap() {
+            roadmapData.heroTitle = document.getElementById("roadmap-hero-title").value;
+            roadmapData.heroSub = document.getElementById("roadmap-hero-sub").value;
+            roadmapData.storytelling = document.getElementById("roadmap-story").value;
+            roadmapData.leadMagnet = document.getElementById("roadmap-lm").value;
+            roadmapData.engagement = document.getElementById("roadmap-engagement").value;
+            roadmapData.postAttirer = document.getElementById("roadmap-post-attirer").value;
+            roadmapData.postRassurer = document.getElementById("roadmap-post-rassurer").value;
+            roadmapData.postConvertir = document.getElementById("roadmap-post-convertir").value;
+
+            localStorage.setItem("lg_roadmap_prep_data_v4", JSON.stringify(roadmapData));
+        }
+
+        // Rendering objections list
+        function renderObjections() {
+            const container = document.getElementById("roadmap-objections-container");
+            if (!container) return;
+            container.innerHTML = "";
+            roadmapData.objections.forEach((obj, idx) => {
+                const div = document.createElement("div");
+                div.className = "flex gap-1 items-center";
+                div.innerHTML = `
+                    <input type="text" value="${obj}" oninput="updateObjection(${idx}, this.value)" placeholder="Ex: C'est trop long..." class="flex-grow bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B]">
+                    <button onclick="deleteObjection(${idx})" class="text-red-600 hover:text-[#0B0A09] p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                `;
+                container.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function updateObjection(idx, val) {
+            roadmapData.objections[idx] = val;
+            saveRoadmap();
+        }
+
+        function addObjectionField() {
+            roadmapData.objections.push("");
+            renderObjections();
+            saveRoadmap();
+        }
+
+        function deleteObjection(idx) {
+            roadmapData.objections.splice(idx, 1);
+            renderObjections();
+            saveRoadmap();
+        }
+
+        // Problems/Benefits table
+        function renderProbBenefitTable() {
+            const tbody = document.getElementById("roadmap-table-body");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            roadmapData.probBenefits.forEach((row, idx) => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="p-3 border-r border-[#1B1714] w-1/2">
+                        <textarea oninput="updateProbBenefit(${idx}, 'prob', this.value)" rows="2" placeholder="Ex: Mon client pense que c'est trop cher..." class="w-full bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] font-sans">${row.prob}</textarea>
+                    </td>
+                    <td class="p-3 w-1/2 flex items-start gap-2">
+                        <textarea oninput="updateProbBenefit(${idx}, 'benefit', this.value)" rows="2" placeholder="Ex: Nous offrons un paiement étalé en 3 fois sans frais..." class="w-full bg-[#F9F6F0] border border-[#1B1714] rounded p-2 text-xxs focus:outline-none focus:ring-1 focus:ring-[#D85A1B] font-sans">${row.benefit}</textarea>
+                        <button onclick="deleteProbBenefitRow(${idx})" class="text-red-600 hover:text-[#0B0A09] pt-2"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        function updateProbBenefit(idx, key, val) {
+            roadmapData.probBenefits[idx][key] = val;
+            saveRoadmap();
+        }
+
+        function addProbBenefitRow() {
+            roadmapData.probBenefits.push({ prob: "", benefit: "" });
+            renderProbBenefitTable();
+            saveRoadmap();
+        }
+
+        function deleteProbBenefitRow(idx) {
+            roadmapData.probBenefits.splice(idx, 1);
+            renderProbBenefitTable();
+            saveRoadmap();
+        }
+
+        function clearRoadmapData() {
+            if(confirm("Réinitialiser tout ton travail préparatoire de séance ?")) {
+                roadmapData = {
+                    heroTitle: "",
+                    heroSub: "",
+                    storytelling: "",
+                    leadMagnet: "",
+                    engagement: "",
+                    objections: ["", "", ""],
+                    postAttirer: "",
+                    postRassurer: "",
+                    postConvertir: "",
+                    probBenefits: [{ prob: "", benefit: "" }]
+                };
+                localStorage.removeItem("lg_roadmap_prep_data_v4");
+                loadRoadmapData();
+                showToast("Données réinitialisées", "info");
+            }
+        }
+
+        // Export as styled MS Word compatible XML-HTML document (.doc)
+        function exportToWord() {
+            let htmlContent = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <title>Ma Feuille de Route - L'Atelier Business</title>
+                <style>
+                    body { font-family: 'Arial', sans-serif; color: #0B0A09; line-height: 1.6; }
+                    h1 { color: #D85A1B; font-family: 'Georgia', serif; font-size: 24pt; border-bottom: 2px solid #1B1714; padding-bottom: 6px; }
+                    h2 { color: #1B1714; font-family: 'Georgia', serif; font-size: 16pt; margin-top: 20pt; }
+                    h3 { color: #D85A1B; font-size: 12pt; margin-bottom: 5pt; }
+                    p { font-size: 10pt; color: #6E6257; margin-bottom: 10pt; }
+                    table { width: 100%; border-collapse: collapse; margin-top: 10pt; }
+                    th { background: #0B0A09; color: #F9F6F0; padding: 8pt; font-size: 9pt; text-align: left; }
+                    td { padding: 8pt; border: 1px solid #1B1714; font-size: 9pt; }
+                    .note { background: #F9F6F0; border-left: 4px solid #D85A1B; padding: 10pt; margin-bottom: 15pt; font-style: italic; }
+                </style>
+            </head>
+            <body>
+                <h1>TA FEUILLE DE ROUTE DE PRÉPARATION</h1>
+                <p><em>L'Atelier Business by LG — Document de travail préparatoire pour notre accompagnement stratégique</em></p>
+                
+                <div class="note">
+                    <strong>Le mot de Laetitia :</strong> Pour notre prochaine séance, nous allons concevoir l'architecture de ton système d'acquisition : ta page vitrine, tes Landing Pages de conversion et tes lignes de contenu. J'ai besoin que tu prépares ces éléments de réflexion. Ne cherche pas la perfection, écris tes idées de manière brute sur le papier !
+                </div>
+
+                <h2>Étape 1 : Ta Page Vitrine (Le point de ralliement)</h2>
+                <h3>Ta Section Hero</h3>
+                <p><strong>Titre Hero (Accroche) :</strong> ${roadmapData.heroTitle || "Non complété"}</p>
+                <p><strong>Sous-titre Hero :</strong> ${roadmapData.heroSub || "Non complété"}</p>
+                <h3>L'histoire (Le À Propos / Storytelling)</h3>
+                <p>${roadmapData.storytelling || "Non complété"}</p>
+
+                <h2>Étape 2 : Idéation de ton Entonnoir (Lead Magnets & LP)</h2>
+                <p><strong>Niveau 1 — L'Acquisition (Lead Magnet) :</strong> ${roadmapData.leadMagnet || "Non complété"}</p>
+                <p><strong>Niveau 2 — L'Éducation (Engagement moyen) :</strong> ${roadmapData.engagement || "Non complété"}</p>
+                <h3>Niveau 3 — Les Objections majeures :</h3>
+                <ul>
+                    ${roadmapData.objections.filter(Boolean).map(obj => `<li>${obj}</li>`).join('') || "<li>Aucune objection renseignée.</li>"}
+                </ul>
+
+                <h2>Étape 3 : Idéation de ta Stratégie de Contenu</h2>
+                <p><strong>1. Post pour ATTIRER :</strong> ${roadmapData.postAttirer || "Non complété"}</p>
+                <p><strong>2. Post pour RASSURER :</strong> ${roadmapData.postRassurer || "Non complété"}</p>
+                <p><strong>3. Post pour CONVERTIR :</strong> ${roadmapData.postConvertir || "Non complété"}</p>
+
+                <h2>Étape 4 : L'Exercice fondamental (Tableau Douleurs/Bénéfices)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Frustrations & Douleurs du Prospect (Mots bruts)</th>
+                            <th>Bénéfices concrets apportés par ton Offre</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${roadmapData.probBenefits.map(row => `
+                            <tr>
+                                <td>${row.prob || "-"}</td>
+                                <td>${row.benefit || "-"}</td>
+                            </tr>
+                        `).join('') || "<tr><td colspan='2'>Aucun exercice saisi.</td></tr>"}
+                    </tbody>
+                </table>
+            </body>
+            </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "L_Atelier_Business_LG_Preparation_Seance.doc";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("Document Word (.doc) exporté avec succès !", "success");
+        }
+
+        // Opens a beautifully styled print-gabarit layout in a new tab & auto-triggers printing to Save as PDF
+        function exportToPDF() {
+            const printWindow = window.open('', '_blank');
+            const htmlContent = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Feuille de Route - L'Atelier Business by LG</title>
+                <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+                <style>
+                    body { font-family: 'Instrument Sans', sans-serif; color: #0B0A09; line-height: 1.5; padding: 40px; background-color: #FFFFFF; }
+                    h1 { font-family: 'Fraunces', serif; color: #D85A1B; font-size: 28px; border-bottom: 3px solid #1B1714; padding-bottom: 10px; margin-bottom: 20px; }
+                    h2 { font-family: 'Fraunces', serif; color: #1B1714; font-size: 18px; margin-top: 30px; border-bottom: 1px solid #1B1714; padding-bottom: 5px; }
+                    h3 { font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: #D85A1B; margin-top: 15px; margin-bottom: 5px; text-transform: uppercase; font-weight: bold; }
+                    p { font-size: 12px; color: #6E6257; margin-bottom: 10px; }
+                    ul { font-size: 12px; color: #6E6257; padding-left: 20px; }
+                    li { margin-bottom: 5px; }
+                    table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; }
+                    th { background: #0B0A09; color: #FFFFFF; padding: 10px; font-size: 11px; text-align: left; text-transform: uppercase; }
+                    td { padding: 10px; border: 1px solid #1B1714; font-size: 11px; color: #25211E; }
+                    .note { background: #F9F6F0; border-left: 4px solid #D85A1B; padding: 15px; margin-bottom: 25px; border-top: 1px solid #1B1714; border-right: 1px solid #1B1714; border-bottom: 1px solid #1B1714; border-radius: 4px; }
+                    .note-title { font-weight: bold; color: #0B0A09; margin-bottom: 5px; }
+                    @media print {
+                        body { padding: 0; }
+                        button { display: none; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <button onclick="window.print();" style="background: #D85A1B; color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; font-family: inherit;">Imprimer / Enregistrer en PDF</button>
+                </div>
+                <h1>TA FEUILLE DE ROUTE DE PRÉPARATION</h1>
+                <p><em>L'Atelier Business by LG — Document de travail préparatoire pour notre accompagnement stratégique</em></p>
+                
+                <div class="note">
+                    <div class="note-title">Le mot de Laetitia :</div>
+                    <p style="margin: 0; font-style: italic;">Pour notre prochaine séance, nous allons concevoir l'architecture de ton système d'acquisition : ta page vitrine, tes Landing Pages de conversion et tes lignes de contenu. J'ai besoin que tu prépares ces éléments de réflexion. Ne cherche pas la perfection, écris tes idées de manière brute sur le papier !</p>
+                </div>
+
+                <h2>Étape 1 : Ta Page Vitrine (Le point de ralliement)</h2>
+                <h3>Ta Section Hero</h3>
+                <p><strong>Titre Hero (Accroche) :</strong> ${roadmapData.heroTitle || "Non complété"}</p>
+                <p><strong>Sous-titre Hero :</strong> ${roadmapData.heroSub || "Non complété"}</p>
+                <h3>L'histoire (Le À Propos / Storytelling)</h3>
+                <p>${roadmapData.storytelling || "Non complété"}</p>
+
+                <h2>Étape 2 : Idéation de ton Entonnoir (Lead Magnets & LP)</h2>
+                <p><strong>Niveau 1 — L'Acquisition (Lead Magnet) :</strong> ${roadmapData.leadMagnet || "Non complété"}</p>
+                <p><strong>Niveau 2 — L'Éducation (Engagement moyen) :</strong> ${roadmapData.engagement || "Non complété"}</p>
+                <h3>Niveau 3 — Les Objections majeures :</h3>
+                <ul>
+                    ${roadmapData.objections.filter(Boolean).map(obj => `<li>${obj}</li>`).join('') || "<li>Aucune objection renseignée.</li>"}
+                </ul>
+
+                <h2>Étape 3 : Idéation de ta Stratégie de Contenu</h2>
+                <p><strong>1. Post pour ATTIRER :</strong> ${roadmapData.postAttirer || "Non complété"}</p>
+                <p><strong>2. Post pour RASSURER :</strong> ${roadmapData.postRassurer || "Non complété"}</p>
+                <p><strong>3. Post pour CONVERTIR :</strong> ${roadmapData.postConvertir || "Non complété"}</p>
+
+                <h2>Étape 4 : L'Exercice fondamental (Tableau Douleurs/Bénéfices)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Frustrations & Douleurs du Prospect (Mots bruts)</th>
+                            <th style="width: 50%;">Bénéfices concrets apportés par ton Offre</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${roadmapData.probBenefits.map(row => `
+                            <tr>
+                                <td>${row.prob || "-"}</td>
+                                <td>${row.benefit || "-"}</td>
+                            </tr>
+                        `).join('') || "<tr><td colspan='2'>Aucun exercice saisi.</td></tr>"}
+                    </tbody>
+                </table>
+                <script>
+                    window.onload = function() {
+                        setTimeout(function() { window.print(); }, 500);
+                    }
+                <\/script>
+            </body>
+            </html>
+            `;
+            printWindow.document.write(htmlContent);
+            printWindow.document.close();
+        }
+    </script>
+</body>
+</html>
